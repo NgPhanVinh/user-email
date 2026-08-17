@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UserName&Email</title>
+</head>
+<style>
+
+</style>
+<body>
+    <form action="" id="submitform">
+
+        <div class="formUser">
+            <label for="username">Username</label>
+            <input type="username" name="username" id="username"><br>
+            <small id="usererror"></small>
+        </div>
+
+        <br>
+
+        <div class="formEmail">
+            <label for="email">Email</label>
+            <input type="email" name="email" id="email"><br>
+            <small id="emailerror"></small>
+        </div>
+        <br><br>
+
+        <button type="submit">Submit</button>
+    </form>
+</body>
+
+<script>
+    let form = document.getElementById("submitform");
+
+    let userinput = document.getElementById("username");
+    let usererror = document.getElementById("usererror");
+
+    let emailinput = document.getElementById("email");
+    let emailerror = document.getElementById("emailerror");
+
+    let objCha = {}
+
+    form.addEventListener("submit", function(e){
+        e.preventDefault();
+
+        user = userinput.value;
+        email = emailinput.value;
+
+        if(user == ""){
+            usererror.textContent = "vui long nhap user"
+        }else{
+            usererror.textContent = ""
+        }
+
+        if(email == ""){
+            emailerror.textContent= "vui long nhap email"
+        }else{
+            emailerror.textContent = ""
+        }
+
+        if(user != "" && email != ""){
+            objCon = {
+                'xx': user,
+                'yy': email
+            };
+            console.log(objCon)
+
+            objCha[user] = objCon;
+            console.log("data cua obj cha: ",objCha)
+
+            localStorage.setItem("objCha2", JSON.stringify(objCha))
+        }
+    })
+
+    
+
+
+
+
+    
+</script>
+</html>
